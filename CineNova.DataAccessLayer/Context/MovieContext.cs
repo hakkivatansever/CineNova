@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Text;
 
 namespace CineNova.DataAccessLayer.Context
@@ -13,6 +14,12 @@ namespace CineNova.DataAccessLayer.Context
             optionsBuilder.UseSqlServer("Server=; initial catalog=CinaNovaDb; integrated security = true; trust server certificate=true");
         }
 
-        public DbContext<Category> Categories;
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Review> Reviews { get; set; }
+        public DbSet<Movie>Movies { get; set; }
+
+        public DbSet<Actor> Actors{ get; set; }
+
+
     }
 }
