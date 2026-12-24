@@ -1,3 +1,2796 @@
-﻿@{
-    Layout = null;
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categories | CineNova Content Studio</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- In MVC this block moves to wwwroot/css/admin.css -->
+    <style>
+        /* ==========================================================================
+           CineNova Content Studio: design system
+           01 Tokens        04 Navbar         07 Table          10 Dialogs, toast
+           02 Base, buttons 05 Page header    08 Pagination     11 Responsive
+           03 Sidebar       06 Stats          09 Drawer form
+           ========================================================================== */
+
+        /* 01 Tokens ================================================================ */
+        :root {
+          --sidebar-bg: #202733;
+          --sidebar-hover: #303a48;
+          --sidebar-line: #2d3542;
+          --sidebar-text: #c4cad3;
+          --sidebar-muted: #838c9b;
+          --sidebar-width: 250px;
+          --sidebar-collapsed: 72px;
+
+          --bg: #eef0f3;
+          --surface: #ffffff;
+          --surface-muted: #f7f8fa;
+          --primary: #265bd9;
+          --primary-hover: #1e4cbd;
+          --primary-soft: #e9effc;
+          --text: #202733;
+          --text-secondary: #687280;
+          --border: #dce0e5;
+          --border-soft: #eceef1;
+
+          --success: #1d7f48;
+          --success-soft: #e5f4eb;
+          --danger: #c93636;
+          --danger-soft: #fcebeb;
+          --warning: #a86b12;
+          --warning-soft: #fdf3e1;
+
+          --radius-sm: 4px;
+          --radius: 6px;
+          --radius-lg: 8px;
+          --topbar-height: 64px;
+          --page-padding: 28px;
+          --focus-ring: 0 0 0 3px rgba(38, 91, 217, 0.18);
+
+          --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+          --bs-body-font-size: 0.875rem;
+          --bs-body-color: var(--text);
+          --bs-body-bg: var(--bg);
+          --bs-border-color: var(--border);
+        }
+
+        /* 02 Base, buttons and form controls ======================================= */
+        body {
+          min-width: 320px;
+          font-weight: 500;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        :focus-visible {
+          outline: 2px solid var(--primary);
+          outline-offset: 2px;
+        }
+
+        .skip-link {
+          position: fixed;
+          top: 8px;
+          left: 8px;
+          z-index: 2000;
+          padding: 8px 14px;
+          border-radius: var(--radius);
+          background: var(--surface);
+          color: var(--text);
+          font-weight: 700;
+          transform: translateY(-200%);
+        }
+
+        .skip-link:focus {
+          transform: none;
+        }
+
+        .btn-ui {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 38px;
+          padding: 0 14px;
+          border: 1px solid transparent;
+          border-radius: var(--radius);
+          font-size: 0.875rem;
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .btn-ui .bi-chevron-down {
+          font-size: 0.75rem;
+        }
+
+        .btn-ui--primary {
+          background: var(--primary);
+          color: #fff;
+        }
+
+        .btn-ui--primary:hover {
+          background: var(--primary-hover);
+        }
+
+        .btn-ui--outline {
+          border-color: var(--border);
+          background: var(--surface);
+          color: var(--text);
+        }
+
+        .btn-ui--outline:hover:not(:disabled) {
+          border-color: #b9c0ca;
+          background: var(--surface-muted);
+        }
+
+        .btn-ui:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .btn-ui--danger {
+          background: var(--danger);
+          color: #fff;
+        }
+
+        .btn-ui--danger:hover {
+          background: #ad2a2a;
+        }
+
+        .icon-button {
+          display: inline-grid;
+          place-items: center;
+          flex: none;
+          width: 36px;
+          height: 36px;
+          padding: 0;
+          border: 0;
+          border-radius: var(--radius);
+          background: none;
+          color: var(--text-secondary);
+          font-size: 1.05rem;
+        }
+
+        .icon-button:hover,
+        .icon-button[aria-expanded="true"] {
+          background: var(--bg);
+          color: var(--text);
+        }
+
+        .link-button {
+          padding: 0;
+          border: 0;
+          background: none;
+          color: var(--primary);
+          font-size: 0.8125rem;
+          font-weight: 700;
+        }
+
+        .link-button:hover {
+          text-decoration: underline;
+        }
+
+        .form-control,
+        .form-select {
+          height: 38px;
+          border-color: var(--border);
+          border-radius: var(--radius);
+          background-color: var(--surface);
+          color: var(--text);
+          font-size: 0.875rem;
+        }
+
+        .form-control::placeholder {
+          color: #8b93a0;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+          border-color: var(--primary);
+          box-shadow: var(--focus-ring);
+        }
+
+        .form-control[aria-invalid="true"] {
+          border-color: var(--danger);
+        }
+
+        .form-control[aria-invalid="true"]:focus {
+          box-shadow: 0 0 0 3px rgba(201, 54, 54, 0.15);
+        }
+
+        .form-check-input {
+          width: 16px;
+          height: 16px;
+          margin: 0;
+          border-color: #b3bac5;
+          border-radius: var(--radius-sm) !important;
+        }
+
+        .form-check-input:checked,
+        .form-check-input:indeterminate {
+          border-color: var(--primary);
+          background-color: var(--primary);
+        }
+
+        .form-check-input:focus {
+          border-color: var(--primary);
+          box-shadow: var(--focus-ring);
+        }
+
+        .dropdown-menu {
+          --bs-dropdown-border-color: var(--border);
+          --bs-dropdown-border-radius: var(--radius-lg);
+          --bs-dropdown-font-size: 0.875rem;
+          --bs-dropdown-link-color: var(--text);
+          --bs-dropdown-link-hover-bg: var(--surface-muted);
+          --bs-dropdown-link-active-bg: var(--primary);
+          --bs-dropdown-padding-y: 6px;
+          min-width: 190px;
+          box-shadow: 0 10px 30px rgba(32, 39, 51, 0.12);
+        }
+
+        .dropdown-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 7px 14px;
+          font-weight: 600;
+        }
+
+        .dropdown-item .bi {
+          color: var(--text-secondary);
+          font-size: 1rem;
+        }
+
+        .dropdown-item--danger,
+        .dropdown-item--danger .bi {
+          color: var(--danger);
+        }
+
+        .dropdown-item--danger:hover {
+          background: var(--danger-soft);
+          color: var(--danger);
+        }
+
+        /* 03 Sidebar =============================================================== */
+        .admin {
+          min-height: 100vh;
+        }
+
+        .admin__main {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          min-height: 100vh;
+        }
+
+        .sidebar {
+          --bs-offcanvas-width: 280px;
+          --bs-offcanvas-bg: var(--sidebar-bg);
+          display: flex;
+          flex-direction: column;
+          color: var(--sidebar-text);
+        }
+
+        @@media (min-width: 992px) {
+          .admin {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            transition: grid-template-columns 0.2s ease;
+          }
+
+          .admin.is-collapsed {
+            grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
+          }
+
+          /* Bootstrap clears the off-canvas background and height on large screens */
+          .admin > .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh !important;
+            background-color: var(--sidebar-bg) !important;
+            overflow: hidden;
+          }
+        }
+
+        .sidebar__brand {
+          display: flex;
+          align-items: center;
+          flex: none;
+          height: var(--topbar-height);
+          padding: 0 18px;
+          border-bottom: 1px solid var(--sidebar-line);
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 11px;
+          min-width: 0;
+          color: #fff;
+          text-decoration: none;
+        }
+
+        .logo__mark {
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius);
+          background: var(--primary);
+          color: #fff;
+          font-size: 1.1rem;
+          font-weight: 800;
+        }
+
+        .logo__text {
+          display: grid;
+          line-height: 1.15;
+          white-space: nowrap;
+        }
+
+        .logo__name {
+          font-size: 1.15rem;
+          font-weight: 800;
+          letter-spacing: -0.04em;
+        }
+
+        .logo__name span {
+          font-weight: 400;
+        }
+
+        .logo__product {
+          color: var(--sidebar-muted);
+          font-size: 0.72rem;
+          font-weight: 600;
+        }
+
+        .sidebar__close {
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          margin-left: auto;
+          padding: 0;
+          border: 0;
+          border-radius: var(--radius);
+          background: none;
+          color: var(--sidebar-text);
+        }
+
+        .sidebar__close:hover {
+          background: var(--sidebar-hover);
+          color: #fff;
+        }
+
+        .sidebar__nav {
+          flex: 1;
+          padding: 6px 12px 12px;
+          overflow-x: hidden;
+          overflow-y: auto;
+          scrollbar-color: var(--sidebar-hover) transparent;
+          scrollbar-width: thin;
+        }
+
+        .sidebar__heading {
+          margin: 16px 12px 6px;
+          color: var(--sidebar-muted);
+          font-size: 0.6875rem;
+          font-weight: 700;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+
+        .sidebar__list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .sidebar__link {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          height: 38px;
+          margin-bottom: 1px;
+          padding: 0 12px;
+          border: 0;
+          border-radius: var(--radius);
+          background: none;
+          color: var(--sidebar-text);
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-align: left;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+
+        .sidebar__link .bi {
+          flex: none;
+          width: 20px;
+          font-size: 1.05rem;
+          text-align: center;
+        }
+
+        .sidebar__link:hover {
+          background: var(--sidebar-hover);
+          color: #fff;
+        }
+
+        .sidebar__link[aria-current="page"] {
+          background: var(--sidebar-hover);
+          color: #fff;
+          font-weight: 700;
+        }
+
+        .sidebar__link[aria-current="page"]::before {
+          content: "";
+          position: absolute;
+          top: 8px;
+          bottom: 8px;
+          left: -12px;
+          width: 3px;
+          border-radius: 0 2px 2px 0;
+          background: #5b88f0;
+        }
+
+        .sidebar__link[aria-current="page"] .bi {
+          color: #8eadf6;
+        }
+
+        .sidebar__link:focus-visible {
+          outline-color: #8eadf6;
+          outline-offset: -2px;
+        }
+
+        .sidebar__footer {
+          flex: none;
+          padding: 10px 12px 14px;
+          border-top: 1px solid var(--sidebar-line);
+        }
+
+        /* Collapsed: icons only, headings become thin dividers */
+        @@media (min-width: 992px) {
+          .is-collapsed .sidebar__brand {
+            justify-content: center;
+            padding: 0;
+          }
+
+          .is-collapsed .logo__text,
+          .is-collapsed .sidebar__link span {
+            display: none;
+          }
+
+          .is-collapsed .sidebar__heading {
+            height: 1px;
+            margin: 12px 10px;
+            overflow: hidden;
+            background: var(--sidebar-line);
+            color: transparent;
+          }
+
+          .is-collapsed .sidebar__link {
+            justify-content: center;
+            padding: 0;
+          }
+        }
+
+        /* 04 Navbar ================================================================ */
+        .topbar {
+          position: sticky;
+          top: 0;
+          z-index: 1020;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          height: var(--topbar-height);
+          padding: 0 var(--page-padding) 0 16px;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface);
+        }
+
+        .crumbs {
+          display: flex;
+          align-items: center;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          font-size: 0.875rem;
+          white-space: nowrap;
+        }
+
+        .crumbs li + li::before {
+          content: "\F285"; /* chevron-right */
+          margin: 0 8px;
+          color: #a3aab5;
+          font-family: "bootstrap-icons";
+          font-size: 0.7rem;
+          vertical-align: middle;
+        }
+
+        .crumbs a {
+          color: var(--text-secondary);
+          text-decoration: none;
+        }
+
+        .crumbs a:hover {
+          color: var(--text);
+        }
+
+        .crumbs [aria-current] {
+          font-weight: 700;
+        }
+
+        .topbar__search {
+          position: relative;
+          flex: 0 1 340px;
+          margin-left: auto;
+        }
+
+        .topbar__search .bi,
+        .table-toolbar__search .bi {
+          position: absolute;
+          top: 50%;
+          left: 12px;
+          color: #8b93a0;
+          transform: translateY(-50%);
+          pointer-events: none;
+        }
+
+        .topbar__search .form-control {
+          padding-left: 36px;
+          border-color: var(--bg);
+          background: var(--bg);
+        }
+
+        .topbar__search .form-control:focus {
+          background: var(--surface);
+        }
+
+        .topbar__end {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .topbar__site {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          height: 36px;
+          margin-right: 6px;
+          padding: 0 10px;
+          border-radius: var(--radius);
+          color: var(--text-secondary);
+          font-weight: 600;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+
+        .topbar__site:hover {
+          background: var(--bg);
+          color: var(--text);
+        }
+
+        .topbar__bell {
+          position: relative;
+        }
+
+        .topbar__bell.has-unread::after {
+          content: "";
+          position: absolute;
+          top: 7px;
+          right: 8px;
+          width: 8px;
+          height: 8px;
+          border: 2px solid var(--surface);
+          border-radius: 50%;
+          background: var(--danger);
+        }
+
+        .notifications {
+          width: 340px;
+          padding: 0;
+        }
+
+        .notifications__head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--border-soft);
+        }
+
+        .notifications__head p {
+          margin: 0;
+          font-weight: 800;
+        }
+
+        .notifications__list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .notifications__list li {
+          position: relative;
+          display: flex;
+          gap: 12px;
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--border-soft);
+        }
+
+        .notifications__list li > .bi {
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 32px;
+          height: 32px;
+          border-radius: var(--radius);
+          background: var(--bg);
+          color: var(--text-secondary);
+        }
+
+        .notifications__list p {
+          margin: 0;
+          line-height: 1.45;
+        }
+
+        .notifications__list time {
+          color: var(--text-secondary);
+          font-size: 0.78rem;
+        }
+
+        .notifications__list .is-unread::after {
+          content: "";
+          position: absolute;
+          top: 18px;
+          right: 14px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--primary);
+        }
+
+        .notifications__list .is-unread p {
+          padding-right: 14px;
+        }
+
+        .notifications__all {
+          display: block;
+          padding: 10px 16px;
+          color: var(--primary);
+          font-weight: 700;
+          text-align: center;
+          text-decoration: none;
+        }
+
+        .profile {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-left: 4px;
+          padding: 4px 8px 4px 4px;
+          border: 0;
+          border-radius: var(--radius);
+          background: none;
+          color: var(--text);
+          text-align: left;
+        }
+
+        .profile:hover,
+        .profile[aria-expanded="true"] {
+          background: var(--bg);
+        }
+
+        .profile__photo {
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          object-fit: cover;
+          background: #d8dee8;
+          color: var(--text);
+          font-size: 0.75rem;
+          font-weight: 800;
+        }
+
+        .profile__text {
+          display: grid;
+          line-height: 1.25;
+        }
+
+        .profile__name {
+          font-size: 0.875rem;
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .profile__role {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+        }
+
+        .profile > .bi {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+        }
+
+        /* 05 Page header =========================================================== */
+        .page {
+          flex: 1;
+          padding: 24px var(--page-padding) 32px;
+        }
+
+        .page-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 12px 24px;
+        }
+
+        .page-header__title {
+          margin: 0;
+          font-size: 1.5rem;
+          font-weight: 800;
+          letter-spacing: -0.025em;
+        }
+
+        .page-header__text {
+          margin: 2px 0 0;
+          color: var(--text-secondary);
+        }
+
+        /* 06 Stats: one compact strip, not four dashboard cards ==================== */
+        .stats {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          margin: 20px 0 16px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          background: var(--surface);
+        }
+
+        .stats__item {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 14px 20px;
+        }
+
+        .stats__item + .stats__item {
+          border-left: 1px solid var(--border-soft);
+        }
+
+        .stats dt {
+          color: var(--text-secondary);
+          font-size: 0.8125rem;
+          font-weight: 600;
+        }
+
+        .stats dd {
+          margin: 0;
+          font-size: 1.375rem;
+          font-weight: 800;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: -0.02em;
+          line-height: 1;
+        }
+
+        /* 07 Table ================================================================= */
+        .table-card {
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          background: var(--surface);
+        }
+
+        .table-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 16px;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .table-toolbar__search {
+          position: relative;
+          flex: 0 1 260px;
+        }
+
+        .table-toolbar__search .form-control {
+          padding-left: 36px;
+        }
+
+        .table-toolbar__select {
+          width: auto;
+          font-weight: 600;
+        }
+
+        .table-toolbar__end {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-left: auto;
+        }
+
+        .table-toolbar__selected {
+          margin: 0 4px 0 0;
+          color: var(--primary);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .table-scroll {
+          overflow-x: auto;
+        }
+
+        .data-table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+
+        .data-table thead th {
+          height: 40px;
+          padding: 0 16px;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface-muted);
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-align: left;
+          white-space: nowrap;
+        }
+
+        .data-table td,
+        .data-table tbody th {
+          height: 58px;
+          padding: 8px 16px;
+          border-bottom: 1px solid var(--border-soft);
+          vertical-align: middle;
+        }
+
+        .data-table tbody tr:last-child > * {
+          border-bottom: 0;
+        }
+
+        .data-table tbody tr:hover {
+          background: #fafbfc;
+        }
+
+        .data-table tbody tr.is-selected {
+          background: var(--primary-soft);
+        }
+
+        .data-table tbody tr.is-highlighted {
+          animation: highlight 2s ease-out;
+        }
+
+        @@keyframes highlight {
+          from { background: #fff4d9; }
+        }
+
+        .data-table .col-select {
+          width: 48px;
+          padding-right: 0;
+        }
+
+        .data-table .col-num {
+          width: 110px;
+          font-variant-numeric: tabular-nums;
+          font-weight: 600;
+          text-align: right;
+        }
+
+        .data-table thead .col-num {
+          text-align: right;
+        }
+
+        .data-table .col-status {
+          width: 130px;
+          padding-left: 32px;
+        }
+
+        .data-table .col-updated {
+          width: 170px;
+          white-space: nowrap;
+        }
+
+        .data-table .col-actions {
+          width: 60px;
+          padding-right: 12px;
+          text-align: right;
+        }
+
+        .category {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .category__icon {
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius);
+          background: var(--bg);
+          color: var(--text);
+          font-size: 1rem;
+        }
+
+        .category__icon--large {
+          width: 44px;
+          height: 44px;
+          background: var(--surface);
+          box-shadow: inset 0 0 0 1px var(--border);
+          font-size: 1.3rem;
+        }
+
+        tr[data-status="inactive"] .category__icon {
+          color: #9aa1ab;
+        }
+
+        .category__text {
+          display: grid;
+          min-width: 0;
+          line-height: 1.3;
+        }
+
+        .category__name {
+          font-size: 0.875rem;
+          font-weight: 700;
+          overflow-wrap: anywhere;
+        }
+
+        .category__slug {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+          font-weight: 500;
+        }
+
+        .status {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          height: 24px;
+          padding: 0 9px;
+          border-radius: var(--radius-sm);
+          font-size: 0.78rem;
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .status::before {
+          content: "";
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: currentColor;
+        }
+
+        .status--active {
+          background: var(--success-soft);
+          color: var(--success);
+        }
+
+        .status--inactive {
+          background: var(--bg);
+          color: var(--text-secondary);
+        }
+
+        .col-updated time,
+        .col-updated span {
+          display: block;
+          line-height: 1.35;
+        }
+
+        .col-updated span {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+        }
+
+        .table-empty {
+          padding: 48px 16px;
+          text-align: center;
+        }
+
+        .table-empty > .bi {
+          color: #a3aab5;
+          font-size: 1.6rem;
+        }
+
+        .table-empty p {
+          margin: 0 0 4px;
+          color: var(--text-secondary);
+        }
+
+        .table-empty .table-empty__title {
+          margin-top: 8px;
+          color: var(--text);
+          font-size: 1rem;
+          font-weight: 800;
+        }
+
+        .table-empty .btn-ui {
+          margin-top: 12px;
+        }
+
+        /* 08 Pagination ============================================================ */
+        .table-footer {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px 24px;
+          padding: 12px 16px;
+          border-top: 1px solid var(--border);
+        }
+
+        .table-footer__info {
+          margin: 0;
+          color: var(--text-secondary);
+        }
+
+        .table-footer__end {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .table-footer__size {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--text-secondary);
+          white-space: nowrap;
+        }
+
+        .table-footer__size .form-select {
+          width: 72px;
+          height: 32px;
+          padding-block: 0;
+        }
+
+        .pager {
+          display: flex;
+          gap: 4px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .pager button {
+          display: grid;
+          place-items: center;
+          min-width: 32px;
+          height: 32px;
+          padding: 0 6px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          background: var(--surface);
+          color: var(--text);
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .pager button:hover:not(:disabled) {
+          background: var(--surface-muted);
+        }
+
+        .pager button[aria-current="page"] {
+          border-color: var(--primary);
+          background: var(--primary);
+          color: #fff;
+        }
+
+        .pager button:disabled {
+          color: #b3bac5;
+          cursor: not-allowed;
+        }
+
+        /* 09 Drawer form =========================================================== */
+        .drawer {
+          --bs-offcanvas-width: 440px;
+          border-left: 1px solid var(--border) !important;
+        }
+
+        .drawer__form {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+
+        .drawer__header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex: none;
+          height: var(--topbar-height);
+          padding: 0 16px 0 24px;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .drawer__title {
+          margin: 0;
+          font-size: 1.125rem;
+          font-weight: 800;
+        }
+
+        .drawer__body {
+          flex: 1;
+          padding: 24px;
+          overflow-y: auto;
+        }
+
+        .drawer__footer {
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          flex: none;
+          padding: 14px 24px;
+          border-top: 1px solid var(--border);
+          background: var(--surface-muted);
+        }
+
+        .preview {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 24px;
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          background: var(--surface-muted);
+        }
+
+        .preview > span:nth-child(2) {
+          display: grid;
+          flex: 1;
+          min-width: 0;
+        }
+
+        .preview__name {
+          overflow: hidden;
+          font-size: 1rem;
+          font-weight: 800;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .preview__name.is-empty {
+          color: #9aa1ab;
+        }
+
+        .preview__meta {
+          color: var(--text-secondary);
+          font-size: 0.78rem;
+        }
+
+        .field {
+          margin-bottom: 22px;
+        }
+
+        .field .form-label {
+          margin-bottom: 7px;
+          font-size: 0.8125rem;
+          font-weight: 700;
+        }
+
+        .field__error,
+        .field__help {
+          margin: 6px 0 0;
+          font-size: 0.8rem;
+        }
+
+        .field__error {
+          color: var(--danger);
+          font-weight: 700;
+        }
+
+        .field__help {
+          color: var(--text-secondary);
+        }
+
+        .icon-picker {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .icon-option {
+          display: grid;
+          place-items: center;
+          height: 44px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          color: var(--text-secondary);
+          font-size: 1.15rem;
+          cursor: pointer;
+        }
+
+        .icon-option:hover {
+          border-color: #b9c0ca;
+          color: var(--text);
+        }
+
+        .btn-check:checked + .icon-option {
+          border-color: var(--primary);
+          background: var(--primary-soft);
+          color: var(--primary);
+          box-shadow: inset 0 0 0 1px var(--primary);
+        }
+
+        .btn-check:focus-visible + .icon-option,
+        .btn-check:focus-visible + label {
+          outline: 2px solid var(--primary);
+          outline-offset: 2px;
+        }
+
+        .segmented {
+          display: inline-flex;
+          padding: 3px;
+          border-radius: var(--radius);
+          background: var(--bg);
+        }
+
+        .segmented label {
+          padding: 6px 18px;
+          border-radius: var(--radius-sm);
+          color: var(--text-secondary);
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .segmented .btn-check:checked + label {
+          background: var(--surface);
+          color: var(--text);
+          box-shadow: 0 1px 2px rgba(32, 39, 51, 0.12);
+        }
+
+        /* 10 Dialogs and toast ===================================================== */
+        .confirm {
+          padding: 24px;
+          border: 0;
+          border-radius: var(--radius-lg);
+        }
+
+        .confirm__icon {
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: var(--danger-soft);
+          color: var(--danger);
+          font-size: 1.1rem;
+        }
+
+        .confirm__title {
+          margin: 14px 0 6px;
+          font-size: 1.125rem;
+          font-weight: 800;
+        }
+
+        .confirm__text {
+          margin: 0;
+          color: var(--text-secondary);
+          line-height: 1.55;
+        }
+
+        .confirm__actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          margin-top: 22px;
+        }
+
+        .app-toast {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 340px;
+          max-width: calc(100vw - 32px);
+          padding: 12px 12px 12px 16px;
+          border: 1px solid var(--border);
+          border-left: 3px solid var(--success);
+          border-radius: var(--radius);
+          background: var(--surface);
+          box-shadow: 0 10px 30px rgba(32, 39, 51, 0.14);
+        }
+
+        .app-toast__icon {
+          color: var(--success);
+          font-size: 1.1rem;
+        }
+
+        .app-toast--error {
+          border-left-color: var(--danger);
+        }
+
+        .app-toast--error .app-toast__icon {
+          color: var(--danger);
+        }
+
+        .app-toast--warning {
+          border-left-color: var(--warning);
+        }
+
+        .app-toast--warning .app-toast__icon {
+          color: var(--warning);
+        }
+
+        .app-toast__text {
+          flex: 1;
+          margin: 0;
+          font-weight: 700;
+        }
+
+        .app-toast__close {
+          display: grid;
+          place-items: center;
+          width: 28px;
+          height: 28px;
+          padding: 0;
+          border: 0;
+          border-radius: var(--radius-sm);
+          background: none;
+          color: var(--text-secondary);
+          font-size: 1.1rem;
+        }
+
+        .app-toast__close:hover {
+          background: var(--bg);
+        }
+
+        .footer {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px 24px;
+          padding: 16px var(--page-padding);
+          border-top: 1px solid var(--border);
+          color: var(--text-secondary);
+          font-size: 0.8125rem;
+        }
+
+        .footer p {
+          margin: 0;
+        }
+
+        .footer ul {
+          display: flex;
+          gap: 20px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .footer a {
+          color: var(--text-secondary);
+          text-decoration: none;
+        }
+
+        .footer a:hover {
+          color: var(--text);
+          text-decoration: underline;
+        }
+
+        @@media (prefers-reduced-motion: reduce) {
+          .admin {
+            transition: none;
+          }
+
+          .data-table tbody tr.is-highlighted {
+            animation: none;
+          }
+        }
+
+        /* 11 Responsive ============================================================ */
+        @@media (max-width: 1399.98px) {
+          .stats__item {
+            padding: 12px 16px;
+          }
+        }
+
+        @@media (max-width: 1199.98px) {
+          .topbar__site span,
+          .profile__text,
+          .profile > .bi {
+            display: none;
+          }
+
+          .table-toolbar__end {
+            width: 100%;
+            margin-left: 0;
+            justify-content: flex-end;
+          }
+
+          .table-toolbar__selected {
+            margin-right: auto;
+          }
+        }
+
+        @@media (max-width: 991.98px) {
+          .topbar {
+            padding-right: 16px;
+          }
+
+          .topbar__search {
+            flex-basis: 260px;
+          }
+        }
+
+        @@media (max-width: 767.98px) {
+          :root {
+            --page-padding: 16px;
+          }
+
+          .topbar__search,
+          .topbar__site,
+          .crumbs li:first-child {
+            display: none;
+          }
+
+          .topbar__end {
+            margin-left: auto;
+          }
+
+          .page-header__actions,
+          .page-header .btn-ui {
+            width: 100%;
+          }
+
+          .stats {
+            grid-template-columns: 1fr 1fr;
+          }
+
+          .stats__item:nth-child(3) {
+            border-left: 0;
+          }
+
+          .stats__item:nth-child(n + 3) {
+            border-top: 1px solid var(--border-soft);
+          }
+
+          .table-toolbar__search {
+            flex: 1 1 100%;
+          }
+
+          .table-toolbar__select {
+            flex: 1 1 0;
+            min-width: 0;
+          }
+
+          /* Rows become compact blocks on phones */
+          .data-table thead {
+            display: none;
+          }
+
+          .data-table,
+          .data-table tbody {
+            display: block;
+          }
+
+          .data-table tbody tr {
+            display: grid;
+            grid-template-columns: 40px auto minmax(0, 1fr) auto;
+            grid-template-areas:
+              "select category category actions"
+              ".      movies   shows    status"
+              ".      updated  updated  updated";
+            align-items: center;
+            gap: 6px 8px;
+            padding: 12px 8px 12px 0;
+            border-bottom: 1px solid var(--border-soft);
+          }
+
+          .data-table tbody tr:last-child {
+            border-bottom: 0;
+          }
+
+          .data-table td,
+          .data-table tbody th {
+            height: auto;
+            padding: 0;
+            border: 0;
+          }
+
+          .data-table .col-select { grid-area: select; width: auto; padding-left: 16px; }
+          .data-table .col-category { grid-area: category; }
+          .data-table .col-actions { grid-area: actions; width: auto; padding: 0; }
+          .data-table .col-status { grid-area: status; width: auto; padding: 0; }
+          .data-table .col-updated { grid-area: updated; width: auto; }
+          .data-table .col-num {
+            width: auto;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            text-align: left;
+          }
+
+          .data-table td.col-num:nth-child(3) { grid-area: movies; padding-right: 8px; }
+          .data-table td.col-num:nth-child(4) { grid-area: shows; }
+          .data-table td.col-num:nth-child(3)::after { content: " movies,"; }
+          .data-table td.col-num:nth-child(4)::after { content: " TV shows"; }
+
+          .col-updated time,
+          .col-updated span {
+            display: inline;
+            font-size: 0.75rem;
+          }
+
+          .col-updated time {
+            color: var(--text-secondary);
+          }
+
+          .col-updated span::before {
+            content: ", by ";
+          }
+
+          .table-footer,
+          .table-footer__end {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .table-footer__end {
+            gap: 12px;
+          }
+
+          .pager {
+            justify-content: center;
+          }
+
+          .footer {
+            justify-content: center;
+            text-align: center;
+          }
+
+          .drawer {
+            --bs-offcanvas-width: 100vw;
+          }
+
+          .icon-picker {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+          }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- ======================================================================
+         _AdminLayout
+         Sidebar, navbar and footer wrap the page body (@@RenderBody()).
+         ====================================================================== -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="admin" id="admin">
+
+        <!-- ====================================================================
+             _AdminSidebarPartial
+             Fixed on desktop and collapsible; an off-canvas panel below 992px.
+             ==================================================================== -->
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Main navigation">
+            <div class="sidebar__brand">
+                <a class="logo" href="#" aria-label="CineNova Content Studio, dashboard">
+                    <span class="logo__mark" aria-hidden="true">C</span>
+                    <span class="logo__text">
+                        <span class="logo__name">Cine<span>Nova</span></span>
+                        <span class="logo__product">Content Studio</span>
+                    </span>
+                </a>
+                <button class="sidebar__close d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Content Studio">
+                <p class="sidebar__heading" id="nav-0">General</p>
+                <ul class="sidebar__list" aria-labelledby="nav-0">
+                    <li><a class="sidebar__link" href="#" data-label="Dashboard"><i class="bi bi-grid" aria-hidden="true"></i><span>Dashboard</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Analytics"><i class="bi bi-graph-up" aria-hidden="true"></i><span>Analytics</span></a></li>
+                </ul>
+                <p class="sidebar__heading" id="nav-1">Content Management</p>
+                <ul class="sidebar__list" aria-labelledby="nav-1">
+                    <li><a class="sidebar__link" href="#" data-label="Movies"><i class="bi bi-film" aria-hidden="true"></i><span>Movies</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="TV Shows"><i class="bi bi-tv" aria-hidden="true"></i><span>TV Shows</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Seasons &amp; Episodes"><i class="bi bi-collection-play" aria-hidden="true"></i><span>Seasons &amp; Episodes</span></a></li>
+                    <li><a class="sidebar__link" href="#" aria-current="page" data-label="Categories"><i class="bi bi-tags" aria-hidden="true"></i><span>Categories</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Actors"><i class="bi bi-person-badge" aria-hidden="true"></i><span>Actors</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Directors"><i class="bi bi-megaphone" aria-hidden="true"></i><span>Directors</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Collections"><i class="bi bi-stack" aria-hidden="true"></i><span>Collections</span></a></li>
+                </ul>
+                <p class="sidebar__heading" id="nav-2">Audience</p>
+                <ul class="sidebar__list" aria-labelledby="nav-2">
+                    <li><a class="sidebar__link" href="#" data-label="Users"><i class="bi bi-people" aria-hidden="true"></i><span>Users</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Reviews"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>Reviews</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Subscriptions"><i class="bi bi-credit-card" aria-hidden="true"></i><span>Subscriptions</span></a></li>
+                </ul>
+                <p class="sidebar__heading" id="nav-3">Platform</p>
+                <ul class="sidebar__list" aria-labelledby="nav-3">
+                    <li><a class="sidebar__link" href="#" data-label="Homepage Management"><i class="bi bi-house-door" aria-hidden="true"></i><span>Homepage Management</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Media Library"><i class="bi bi-images" aria-hidden="true"></i><span>Media Library</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i><span>Notifications</span></a></li>
+                    <li><a class="sidebar__link" href="#" data-label="Settings"><i class="bi bi-gear" aria-hidden="true"></i><span>Settings</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar__footer">
+                <ul class="sidebar__list">
+                    <li><a class="sidebar__link" href="../index.html" target="_blank" rel="noopener" data-label="View Website"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>View Website</span></a></li>
+                    <li><button class="sidebar__link" type="button" data-label="Sign Out" data-sign-out><i class="bi bi-box-arrow-left" aria-hidden="true"></i><span>Sign Out</span></button></li>
+                </ul>
+            </div>
+        </aside>
+        <!-- /_AdminSidebarPartial -->
+
+        <div class="admin__main">
+            <!-- ==================================================================
+                 _AdminNavbarPartial
+                 ================================================================== -->
+            <header class="topbar">
+                <button class="icon-button topbar__toggle" type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+
+                <nav class="topbar__crumbs" aria-label="Breadcrumb">
+                    <ol class="crumbs">
+                        <li><a href="#">Content Management</a></li>
+                        <li><span aria-current="page">Categories</span></li>
+                    </ol>
+                </nav>
+
+                <form class="topbar__search" role="search" action="#" method="get">
+                    <label class="visually-hidden" for="globalSearch">Search Content Studio</label>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input class="form-control" type="search" id="globalSearch" name="q" placeholder="Search movies, shows, people" autocomplete="off">
+                </form>
+
+                <div class="topbar__end">
+                    <a class="topbar__site" href="../index.html" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>View Website</span></a>
+
+                    <div class="dropdown">
+                        <button class="icon-button topbar__bell has-unread" type="button" id="bellButton" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 3 unread"><i class="bi bi-bell" aria-hidden="true"></i></button>
+                        <div class="dropdown-menu dropdown-menu-end notifications">
+                            <div class="notifications__head">
+                                <p>Notifications</p>
+                                <button class="link-button" type="button" id="markRead">Mark all as read</button>
+                            </div>
+                            <ul class="notifications__list">
+                                <li class="is-unread"><i class="bi bi-image" aria-hidden="true"></i><div><p>Artwork for <strong>Dune: Part Two</strong> was approved.</p><time datetime="2026-12-22T19:48">22 minutes ago</time></div></li>
+                                <li class="is-unread"><i class="bi bi-flag" aria-hidden="true"></i><div><p><strong>4 reviews</strong> were reported and need a decision.</p><time datetime="2026-12-22T18:10">2 hours ago</time></div></li>
+                                <li class="is-unread"><i class="bi bi-calendar-event" aria-hidden="true"></i><div><p><strong>Severance</strong> season 3 is scheduled for January 9.</p><time datetime="2026-12-22T09:00">Today, 9:00</time></div></li>
+                            </ul>
+                            <a class="notifications__all" href="#">View all notifications</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown">
+                        <button class="profile" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <!-- Replace with <img class="profile__photo" src="..." alt=""> when the account has a photo -->
+                            <span class="profile__photo" aria-hidden="true">MD</span>
+                            <span class="profile__text"><span class="profile__name">Maya Demir</span><span class="profile__role">Content Editor</span></span>
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person" aria-hidden="true"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-sliders" aria-hidden="true"></i>Account Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item" type="button" data-sign-out><i class="bi bi-box-arrow-left" aria-hidden="true"></i>Sign Out</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+            <!-- /_AdminNavbarPartial -->
+            <!-- ==================================================================
+                 CategoryList (Views/Category/Index.cshtml)
+                 ================================================================== -->
+            <main class="page" id="main">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-header__title">Categories</h1>
+                        <p class="page-header__text">Manage the genres used across your movie and TV catalogue.</p>
+                    </div>
+                    <button class="btn-ui btn-ui--primary" type="button" id="newCategory"><i class="bi bi-plus-lg" aria-hidden="true"></i>New Category</button>
+                </div>
+
+                <dl class="stats">
+                    <div class="stats__item"><dt>Total Categories</dt><dd data-stat="total">12</dd></div>
+                    <div class="stats__item"><dt>Active Categories</dt><dd data-stat="active">10</dd></div>
+                    <div class="stats__item"><dt>Inactive Categories</dt><dd data-stat="inactive">2</dd></div>
+                    <div class="stats__item"><dt>Total Titles</dt><dd data-stat="titles">248</dd></div>
+                </dl>
+
+                <section class="table-card" aria-labelledby="tableCaption">
+                    <div class="table-toolbar">
+                        <div class="table-toolbar__search">
+                            <label class="visually-hidden" for="categorySearch">Search categories</label>
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input class="form-control" type="search" id="categorySearch" placeholder="Search categories" autocomplete="off">
+                        </div>
+                        <label class="visually-hidden" for="statusFilter">Status</label>
+                        <select class="form-select table-toolbar__select" id="statusFilter">
+                            <option value="all" selected>All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <label class="visually-hidden" for="sortBy">Sort by</label>
+                        <select class="form-select table-toolbar__select" id="sortBy">
+                            <option value="name-asc" selected>Sort by: Name A–Z</option>
+                            <option value="name-desc">Sort by: Name Z–A</option>
+                            <option value="titles-desc">Sort by: Most titles</option>
+                            <option value="movies-desc">Sort by: Most movies</option>
+                            <option value="shows-desc">Sort by: Most TV shows</option>
+                            <option value="updated-desc">Sort by: Last updated</option>
+                        </select>
+                        <div class="table-toolbar__end">
+                            <p class="table-toolbar__selected" id="selectedCount" role="status"></p>
+                            <div class="dropdown">
+                                <button class="btn-ui btn-ui--outline" type="button" id="bulkButton" data-bs-toggle="dropdown" aria-expanded="false" disabled>Bulk actions<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button class="dropdown-item" type="button" data-bulk="activate"><i class="bi bi-play-circle" aria-hidden="true"></i>Activate</button></li>
+                                    <li><button class="dropdown-item" type="button" data-bulk="deactivate"><i class="bi bi-pause-circle" aria-hidden="true"></i>Deactivate</button></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><button class="dropdown-item dropdown-item--danger" type="button" data-bulk="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete selected</button></li>
+                                </ul>
+                            </div>
+                            <button class="btn-ui btn-ui--outline" type="button" id="exportButton"><i class="bi bi-download" aria-hidden="true"></i>Export</button>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table class="data-table" id="categoryTable">
+                            <caption class="visually-hidden" id="tableCaption">Categories</caption>
+                            <thead>
+                                <tr>
+                                    <th class="col-select" scope="col"><input class="form-check-input" type="checkbox" id="selectPage" aria-label="Select all categories on this page"></th>
+                                    <th class="col-category" scope="col">Category</th>
+                                    <th class="col-num" scope="col">Movies</th>
+                                    <th class="col-num" scope="col">TV Shows</th>
+                                    <th class="col-status" scope="col">Status</th>
+                                    <th class="col-updated" scope="col">Last Updated</th>
+                                    <th class="col-actions" scope="col"><span class="visually-hidden">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoryRows">
+                                <tr data-id="1" data-name="Action" data-icon="bi-lightning-charge" data-movies="34" data-shows="9" data-status="active" data-updated="2026-12-18T16:42">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="1" aria-label="Select Action"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Action</span>
+                                                <span class="category__slug">/genre/action</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">34</td>
+                                    <td class="col-num">9</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-18T16:42">Dec 18, 2026</time><span>Maya Demir</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Action"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="2" data-name="Drama" data-icon="bi-mask" data-movies="29" data-shows="22" data-status="active" data-updated="2026-12-17T11:05">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="2" aria-label="Select Drama"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-mask"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Drama</span>
+                                                <span class="category__slug">/genre/drama</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">29</td>
+                                    <td class="col-num">22</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-17T11:05">Dec 17, 2026</time><span>Emre Kaya</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Drama"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="3" data-name="Comedy" data-icon="bi-emoji-smile" data-movies="18" data-shows="14" data-status="active" data-updated="2026-12-15T09:30">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="3" aria-label="Select Comedy"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-emoji-smile"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Comedy</span>
+                                                <span class="category__slug">/genre/comedy</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">18</td>
+                                    <td class="col-num">14</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-15T09:30">Dec 15, 2026</time><span>Selin Aras</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Comedy"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="4" data-name="Science Fiction" data-icon="bi-rocket-takeoff" data-movies="16" data-shows="8" data-status="active" data-updated="2026-12-14T18:12">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="4" aria-label="Select Science Fiction"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Science Fiction</span>
+                                                <span class="category__slug">/genre/science-fiction</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">16</td>
+                                    <td class="col-num">8</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-14T18:12">Dec 14, 2026</time><span>Maya Demir</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Science Fiction"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="5" data-name="Thriller" data-icon="bi-eye" data-movies="14" data-shows="10" data-status="active" data-updated="2026-12-12T14:55">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="5" aria-label="Select Thriller"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-eye"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Thriller</span>
+                                                <span class="category__slug">/genre/thriller</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">14</td>
+                                    <td class="col-num">10</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-12T14:55">Dec 12, 2026</time><span>Emre Kaya</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Thriller"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="6" data-name="Horror" data-icon="bi-moon-stars" data-movies="11" data-shows="4" data-status="active" data-updated="2026-12-09T10:20">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="6" aria-label="Select Horror"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-moon-stars"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Horror</span>
+                                                <span class="category__slug">/genre/horror</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">11</td>
+                                    <td class="col-num">4</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-09T10:20">Dec 9, 2026</time><span>Selin Aras</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Horror"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="7" data-name="Documentary" data-icon="bi-camera-reels" data-movies="6" data-shows="5" data-status="inactive" data-updated="2026-11-28T15:48">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="7" aria-label="Select Documentary"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-camera-reels"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Documentary</span>
+                                                <span class="category__slug">/genre/documentary</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">6</td>
+                                    <td class="col-num">5</td>
+                                    <td class="col-status"><span class="status status--inactive">Inactive</span></td>
+                                    <td class="col-updated"><time datetime="2026-11-28T15:48">Nov 28, 2026</time><span>Maya Demir</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Documentary"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Activate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="8" data-name="Animation" data-icon="bi-palette" data-movies="9" data-shows="6" data-status="active" data-updated="2026-12-05T13:03">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="8" aria-label="Select Animation"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-palette"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Animation</span>
+                                                <span class="category__slug">/genre/animation</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">9</td>
+                                    <td class="col-num">6</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-05T13:03">Dec 5, 2026</time><span>Can Yıldız</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Animation"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="9" data-name="Romance" data-icon="bi-heart" data-movies="8" data-shows="3" data-status="active" data-updated="2026-12-01T17:36">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="9" aria-label="Select Romance"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-heart"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Romance</span>
+                                                <span class="category__slug">/genre/romance</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">8</td>
+                                    <td class="col-num">3</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-01T17:36">Dec 1, 2026</time><span>Selin Aras</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Romance"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="10" data-name="Crime" data-icon="bi-fingerprint" data-movies="7" data-shows="5" data-status="active" data-updated="2026-12-11T08:47">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="10" aria-label="Select Crime"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-fingerprint"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Crime</span>
+                                                <span class="category__slug">/genre/crime</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">7</td>
+                                    <td class="col-num">5</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-12-11T08:47">Dec 11, 2026</time><span>Emre Kaya</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Crime"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="11" data-name="Adventure" data-icon="bi-compass" data-movies="6" data-shows="2" data-status="active" data-updated="2026-11-24T12:15">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="11" aria-label="Select Adventure"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-compass"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Adventure</span>
+                                                <span class="category__slug">/genre/adventure</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">6</td>
+                                    <td class="col-num">2</td>
+                                    <td class="col-status"><span class="status status--active">Active</span></td>
+                                    <td class="col-updated"><time datetime="2026-11-24T12:15">Nov 24, 2026</time><span>Can Yıldız</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Adventure"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-id="12" data-name="Fantasy" data-icon="bi-magic" data-movies="2" data-shows="0" data-status="inactive" data-updated="2026-11-19T10:02">
+                                    <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="12" aria-label="Select Fantasy"></td>
+                                    <th class="col-category" scope="row">
+                                        <div class="category">
+                                            <span class="category__icon" aria-hidden="true"><i class="bi bi-magic"></i></span>
+                                            <span class="category__text">
+                                                <span class="category__name">Fantasy</span>
+                                                <span class="category__slug">/genre/fantasy</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <td class="col-num">2</td>
+                                    <td class="col-num">0</td>
+                                    <td class="col-status"><span class="status status--inactive">Inactive</span></td>
+                                    <td class="col-updated"><time datetime="2026-11-19T10:02">Nov 19, 2026</time><span>Maya Demir</span></td>
+                                    <td class="col-actions">
+                                        <div class="dropdown">
+                                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Fantasy"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                                                <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Activate</span></button></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-empty" id="tableEmpty" hidden>
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <p class="table-empty__title">No categories found</p>
+                            <p>Try another search term or status.</p>
+                            <button class="btn-ui btn-ui--outline" type="button" id="resetFilters">Reset filters</button>
+                        </div>
+                    </div>
+
+                    <div class="table-footer">
+                        <p class="table-footer__info" id="pageInfo" role="status">Showing 1–10 of 12 categories</p>
+                        <div class="table-footer__end">
+                            <label class="table-footer__size" for="pageSize">
+                                Rows per page
+                                <select class="form-select" id="pageSize">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                </select>
+                            </label>
+                            <nav aria-label="Table pages">
+                                <ul class="pager" id="pager"></ul>
+                            </nav>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <!-- /CategoryList -->
+            <!-- ==================================================================
+                 _AdminFooterPartial
+                 ================================================================== -->
+            <footer class="footer">
+                <p>© 2026 CineNova. Content Studio 2.4</p>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Release Notes</a></li>
+                    <li><a href="#">System Status</a></li>
+                </ul>
+            </footer>
+            <!-- /_AdminFooterPartial -->
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CategoryCreate / CategoryUpdate
+         One drawer for both; the title, button and hidden Id change.
+         ====================================================================== -->
+    <div class="offcanvas offcanvas-end drawer" tabindex="-1" id="categoryDrawer" aria-labelledby="drawerTitle">
+        <form class="drawer__form" id="categoryForm" method="post" novalidate>
+            <input type="hidden" name="Id" value="">
+            <div class="drawer__header">
+                <h2 class="drawer__title" id="drawerTitle">New Category</h2>
+                <button class="icon-button" type="button" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="drawer__body">
+                <div class="preview" aria-hidden="true">
+                    <span class="category__icon category__icon--large" id="previewIcon"><i class="bi bi-film"></i></span>
+                    <span>
+                        <span class="preview__name" id="previewName">Category name</span>
+                        <span class="preview__meta" id="previewMeta">/genre/</span>
+                    </span>
+                    <span class="status status--active" id="previewStatus">Active</span>
+                </div>
+
+                <div class="field">
+                    <label class="form-label" for="categoryName">Category Name</label>
+                    <input class="form-control" type="text" id="categoryName" name="Name" maxlength="40" autocomplete="off" required aria-describedby="categoryNameError">
+                    <p class="field__error" id="categoryNameError" hidden></p>
+                </div>
+
+                <fieldset class="field">
+                    <legend class="form-label">Category Icon</legend>
+                    <div class="icon-picker" role="radiogroup" aria-label="Category icon">
+                        <input class="btn-check" type="radio" name="Icon" id="icon-0" value="bi-lightning-charge">
+                        <label class="icon-option" for="icon-0" title="Lightning"><i class="bi bi-lightning-charge" aria-hidden="true"></i><span class="visually-hidden">Lightning</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-1" value="bi-mask">
+                        <label class="icon-option" for="icon-1" title="Mask"><i class="bi bi-mask" aria-hidden="true"></i><span class="visually-hidden">Mask</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-2" value="bi-emoji-smile">
+                        <label class="icon-option" for="icon-2" title="Smile"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Smile</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-3" value="bi-rocket-takeoff">
+                        <label class="icon-option" for="icon-3" title="Rocket"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><span class="visually-hidden">Rocket</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-4" value="bi-eye">
+                        <label class="icon-option" for="icon-4" title="Eye"><i class="bi bi-eye" aria-hidden="true"></i><span class="visually-hidden">Eye</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-5" value="bi-moon-stars">
+                        <label class="icon-option" for="icon-5" title="Moon"><i class="bi bi-moon-stars" aria-hidden="true"></i><span class="visually-hidden">Moon</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-6" value="bi-camera-reels">
+                        <label class="icon-option" for="icon-6" title="Film reels"><i class="bi bi-camera-reels" aria-hidden="true"></i><span class="visually-hidden">Film reels</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-7" value="bi-palette">
+                        <label class="icon-option" for="icon-7" title="Palette"><i class="bi bi-palette" aria-hidden="true"></i><span class="visually-hidden">Palette</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-8" value="bi-heart">
+                        <label class="icon-option" for="icon-8" title="Heart"><i class="bi bi-heart" aria-hidden="true"></i><span class="visually-hidden">Heart</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-9" value="bi-fingerprint">
+                        <label class="icon-option" for="icon-9" title="Fingerprint"><i class="bi bi-fingerprint" aria-hidden="true"></i><span class="visually-hidden">Fingerprint</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-10" value="bi-compass">
+                        <label class="icon-option" for="icon-10" title="Compass"><i class="bi bi-compass" aria-hidden="true"></i><span class="visually-hidden">Compass</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-11" value="bi-magic">
+                        <label class="icon-option" for="icon-11" title="Wand"><i class="bi bi-magic" aria-hidden="true"></i><span class="visually-hidden">Wand</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-12" value="bi-music-note-beamed">
+                        <label class="icon-option" for="icon-12" title="Music"><i class="bi bi-music-note-beamed" aria-hidden="true"></i><span class="visually-hidden">Music</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-13" value="bi-trophy">
+                        <label class="icon-option" for="icon-13" title="Trophy"><i class="bi bi-trophy" aria-hidden="true"></i><span class="visually-hidden">Trophy</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-14" value="bi-people">
+                        <label class="icon-option" for="icon-14" title="People"><i class="bi bi-people" aria-hidden="true"></i><span class="visually-hidden">People</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-15" value="bi-globe2">
+                        <label class="icon-option" for="icon-15" title="Globe"><i class="bi bi-globe2" aria-hidden="true"></i><span class="visually-hidden">Globe</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-16" value="bi-film" checked>
+                        <label class="icon-option" for="icon-16" title="Film"><i class="bi bi-film" aria-hidden="true"></i><span class="visually-hidden">Film</span></label>
+                        <input class="btn-check" type="radio" name="Icon" id="icon-17" value="bi-tree">
+                        <label class="icon-option" for="icon-17" title="Tree"><i class="bi bi-tree" aria-hidden="true"></i><span class="visually-hidden">Tree</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="field">
+                    <legend class="form-label">Status</legend>
+                    <div class="segmented">
+                        <input class="btn-check" type="radio" name="Status" id="statusActive" value="active" checked>
+                        <label for="statusActive">Active</label>
+                        <input class="btn-check" type="radio" name="Status" id="statusInactive" value="inactive">
+                        <label for="statusInactive">Inactive</label>
+                    </div>
+                    <p class="field__help" id="statusHelp">Active categories appear in menus, filters and search on the website.</p>
+                </fieldset>
+            </div>
+
+            <div class="drawer__footer">
+                <button class="btn-ui btn-ui--outline" type="button" data-bs-dismiss="offcanvas">Cancel</button>
+                <button class="btn-ui btn-ui--primary" type="submit" id="saveCategory">Create Category</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Delete confirmation -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteTitle" aria-describedby="deleteText" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content confirm">
+                <span class="confirm__icon" aria-hidden="true"><i class="bi bi-trash3"></i></span>
+                <h2 class="confirm__title" id="deleteTitle">Delete category?</h2>
+                <p class="confirm__text" id="deleteText"></p>
+                <div class="confirm__actions">
+                    <button class="btn-ui btn-ui--outline" type="button" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn-ui btn-ui--danger" type="button" id="confirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row markup for categories created on this page; text is set with textContent -->
+    <template id="rowTemplate">
+        <tr data-id="0" data-name="New" data-icon="bi-film" data-movies="0" data-shows="0" data-status="active" data-updated="2026-01-01T00:00">
+            <td class="col-select"><input class="form-check-input" type="checkbox" name="SelectedIds" value="0" aria-label="Select New"></td>
+            <th class="col-category" scope="row">
+                <div class="category">
+                    <span class="category__icon" aria-hidden="true"><i class="bi bi-film"></i></span>
+                    <span class="category__text">
+                        <span class="category__name">New</span>
+                        <span class="category__slug">/genre/new</span>
+                    </span>
+                </div>
+            </th>
+            <td class="col-num">0</td>
+            <td class="col-num">0</td>
+            <td class="col-status"><span class="status status--active">Active</span></td>
+            <td class="col-updated"><time datetime="2026-01-01T00:00">Jan 1, 2026</time><span></span></td>
+            <td class="col-actions">
+                <div class="dropdown">
+                    <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for New"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Category</button></li>
+                        <li><button class="dropdown-item" type="button" data-action="toggle"><i class="bi bi-pause-circle" aria-hidden="true"></i><span>Deactivate</span></button></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item dropdown-item--danger" type="button" data-action="delete"><i class="bi bi-trash3" aria-hidden="true"></i>Delete Category</button></li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+    </template>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3200">
+            <i class="bi bi-check-circle-fill app-toast__icon" aria-hidden="true"></i>
+            <p class="app-toast__text"></p>
+            <button class="app-toast__close" type="button" data-bs-dismiss="toast" aria-label="Close"><i class="bi bi-x" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- In MVC this block moves to wwwroot/js/admin-categories.js -->
+    <script>
+        /* ==========================================================================
+           CineNova Content Studio: categories page
+           The rows in <tbody> are the data, as the server would render them. This
+           script reads them for search, filter, sort, paging, selection and export,
+           and changes them for create, update, activate, deactivate and delete.
+           ========================================================================== */
+        (() => {
+          'use strict';
+
+          const $ = (selector, root = document) => root.querySelector(selector);
+          const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+          const admin = $('#admin');
+          const tbody = $('#categoryRows');
+          const searchField = $('#categorySearch');
+          const statusFilter = $('#statusFilter');
+          const sortBy = $('#sortBy');
+          const pageSizeSelect = $('#pageSize');
+          const selectPage = $('#selectPage');
+          const currentEditor = $('.profile__name').textContent;
+
+          const state = { page: 1, selected: new Set() };
+
+          const rows = () => $$('tr', tbody);
+          const rowById = (id) => (`tr[data-id="{id}"]`, tbody);
+          const data = (row) => ({
+            id: row.dataset.id,
+            name: row.dataset.name,
+            movies: Number(row.dataset.movies),
+            shows: Number(row.dataset.shows),
+            active: row.dataset.status === 'active',
+            updated: row.dataset.updated
+          });
+          const plural = (count, one, many = `ones`)=>`{count} ${count === 1 ? one : many}`;
+          const categoryWord = (count) => plural(count, 'category', 'categories');
+          const slugify = (text) => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          const afterFocusReturn = (callback) => setTimeout(callback, 0);
+
+          /* Toast ================================================================== */
+          const toastEl = $('#appToast');
+          const TOAST_ICONS = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill' };
+          const notify = (message, type = 'success') => {
+            toastEl.className = `toast app-toast${type === 'success' ? '' : ` app-toast--${type}`}`;
+            $('.app-toast__icon', toastEl).className = `bi ${TOAST_ICONS[type]} app-toast__icon`;
+            $('.app-toast__text', toastEl).textContent = message;
+            bootstrap.Toast.getOrCreateInstance(toastEl).show();
+          };
+
+          /* Sidebar ================================================================ */
+          const sidebar = $('#sidebar');
+          const toggle = $('#sidebarToggle');
+          const desktop = window.matchMedia('(min-width: 992px)');
+          const SIDEBAR_KEY = 'cinenova.studio.sidebarCollapsed';
+
+          const readCollapsed = () => {
+            try { return localStorage.getItem(SIDEBAR_KEY) === 'true'; } catch { return false; }
+          };
+
+          const setCollapsed = (collapsed) => {
+            admin.classList.toggle('is-collapsed', collapsed);
+            // Labels are hidden when collapsed, so each link shows its name on hover
+            $$('.sidebar__link', sidebar).forEach((link) => {
+              if (collapsed) link.title = link.dataset.label;
+              else link.removeAttribute('title');
+            });
+            syncToggle();
+            try { localStorage.setItem(SIDEBAR_KEY, String(collapsed)); } catch { /* private mode */ }
+          };
+
+          const syncToggle = () => {
+            if (desktop.matches) {
+              const collapsed = admin.classList.contains('is-collapsed');
+              toggle.setAttribute('aria-expanded', String(!collapsed));
+              toggle.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+            } else {
+              toggle.setAttribute('aria-expanded', String(sidebar.classList.contains('show')));
+              toggle.setAttribute('aria-label', 'Open navigation');
+            }
+          };
+
+          toggle.addEventListener('click', () => {
+            if (desktop.matches) setCollapsed(!admin.classList.contains('is-collapsed'));
+            else bootstrap.Offcanvas.getOrCreateInstance(sidebar).toggle();
+          });
+          sidebar.addEventListener('shown.bs.offcanvas', syncToggle);
+          sidebar.addEventListener('hidden.bs.offcanvas', syncToggle);
+          desktop.addEventListener('change', syncToggle);
+          setCollapsed(readCollapsed());
+
+          $$('[data-sign-out]').forEach((button) => button.addEventListener('click', () => {
+            notify('Sign out is not connected in this demo', 'warning');
+          }));
+
+          /* Notifications ========================================================== */
+          $('#markRead').addEventListener('click', () => {
+            $$('.notifications__list .is-unread').forEach((item) => item.classList.remove('is-unread'));
+            const bell = $('#bellButton');
+            bell.classList.remove('has-unread');
+            bell.setAttribute('aria-label', 'Notifications');
+            $('#markRead').disabled = true;
+          });
+
+          /* Stats ================================================================== */
+          const renderStats = () => {
+            const all = rows().map(data);
+            const active = all.filter((item) => item.active).length;
+            $('[data-stat="total"]').textContent = all.length;
+            $('[data-stat="active"]').textContent = active;
+            $('[data-stat="inactive"]').textContent = all.length - active;
+            $('[data-stat="titles"]').textContent = all.reduce((sum, item) => sum + item.movies + item.shows, 0);
+          };
+
+          /* Search, filter, sort and paging ======================================== */
+          const SORTERS = {
+            'name-asc': (a, b) => a.name.localeCompare(b.name, 'en'),
+            'name-desc': (a, b) => b.name.localeCompare(a.name, 'en'),
+            'titles-desc': (a, b) => (b.movies + b.shows) - (a.movies + a.shows) || a.name.localeCompare(b.name, 'en'),
+            'movies-desc': (a, b) => b.movies - a.movies || a.name.localeCompare(b.name, 'en'),
+            'shows-desc': (a, b) => b.shows - a.shows || a.name.localeCompare(b.name, 'en'),
+            'updated-desc': (a, b) => b.updated.localeCompare(a.updated)
+          };
+
+          /** Rows that match the search and status filter, in the chosen order. */
+          const visibleRows = () => {
+            const words = searchField.value.trim().toLowerCase();
+            const status = statusFilter.value;
+            const sorter = SORTERS[sortBy.value];
+            return rows()
+              .filter((row) => {
+                const item = data(row);
+                return (!words || item.name.toLowerCase().includes(words))
+                  && (status === 'all' || (status === 'active') === item.active);
+              })
+              .sort((a, b) => sorter(data(a), data(b)));
+          };
+
+          const pageButton = (label, page, { current = false, disabled = false, aria } = {}) => {
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.page = page;
+            button.disabled = disabled;
+            if (current) button.setAttribute('aria-current', 'page');
+            if (aria) button.setAttribute('aria-label', aria);
+            if (label.startsWith('bi-')) {
+              const icon = document.createElement('i');
+              icon.className = `bi ${label}`;
+              icon.setAttribute('aria-hidden', 'true');
+              button.append(icon);
+            } else {
+              button.textContent = label;
+            }
+            item.append(button);
+            return item;
+          };
+
+          const render = () => {
+            const matching = visibleRows();
+            const size = Number(pageSizeSelect.value);
+            const pages = Math.max(1, Math.ceil(matching.length / size));
+            state.page = Math.min(Math.max(1, state.page), pages);
+            const start = (state.page - 1) * size;
+            const shown = matching.slice(start, start + size);
+
+            // Keep the DOM in display order so keyboard order matches what is seen
+            tbody.append(...matching, ...rows().filter((row) => !matching.includes(row)));
+            rows().forEach((row) => {
+              row.hidden = !shown.includes(row);
+              const checked = state.selected.has(row.dataset.id);
+              $('[name="SelectedIds"]', row).checked = checked;
+              row.classList.toggle('is-selected', checked);
+            });
+
+            const total = rows().length;
+            $('#categoryTable').hidden = matching.length === 0;
+            $('#tableEmpty').hidden = matching.length > 0;
+            $('#pageInfo').textContent = matching.length
+              ? `Showing start+1–{start + shown.length} of categoryWord(matching.length){matching.length < total ? ` (filtered from ${total})` : ''}`
+              : `No categories match (${total} in total)`;
+
+            const pager = $('#pager');
+            pager.replaceChildren(
+              pageButton('bi-chevron-left', state.page - 1, { disabled: state.page === 1, aria: 'Previous page' }),
+              ...Array.from({ length: pages }, (_, index) => pageButton(String(index + 1), index + 1, { current: index + 1 === state.page, aria: `Page ${index + 1}` })),
+              pageButton('bi-chevron-right', state.page + 1, { disabled: state.page === pages, aria: 'Next page' })
+            );
+
+            renderSelection();
+            renderStats();
+          };
+
+          const resetToFirstPage = () => {
+            state.page = 1;
+            render();
+          };
+
+          let searchTimer = 0;
+          searchField.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(resetToFirstPage, 150);
+          });
+          [statusFilter, sortBy, pageSizeSelect].forEach((control) => control.addEventListener('change', resetToFirstPage));
+
+          $('#pager').addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-page]');
+            if (!button || button.disabled) return;
+            state.page = Number(button.dataset.page);
+            render();
+            $('#pager [aria-current="page"]')?.focus();
+          });
+
+          $('#resetFilters').addEventListener('click', () => {
+            searchField.value = '';
+            statusFilter.value = 'all';
+            resetToFirstPage();
+            searchField.focus();
+          });
+
+          /* Selection and bulk actions ============================================= */
+          const renderSelection = () => {
+            // Forget rows that no longer exist
+            state.selected.forEach((id) => { if (!rowById(id)) state.selected.delete(id); });
+            const onPage = rows().filter((row) => !row.hidden);
+            const chosenOnPage = onPage.filter((row) => state.selected.has(row.dataset.id));
+            selectPage.checked = onPage.length > 0 && chosenOnPage.length === onPage.length;
+            selectPage.indeterminate = chosenOnPage.length > 0 && chosenOnPage.length < onPage.length;
+            const count = state.selected.size;
+            ('#selectedCount').textContent=count?`{count} selected` : '';
+            $('#bulkButton').disabled = count === 0;
+          };
+
+          tbody.addEventListener('change', (event) => {
+            if (event.target.name !== 'SelectedIds') return;
+            const row = event.target.closest('tr');
+            if (event.target.checked) state.selected.add(row.dataset.id);
+            else state.selected.delete(row.dataset.id);
+            row.classList.toggle('is-selected', event.target.checked);
+            renderSelection();
+          });
+
+          selectPage.addEventListener('change', () => {
+            rows().filter((row) => !row.hidden).forEach((row) => {
+              if (selectPage.checked) state.selected.add(row.dataset.id);
+              else state.selected.delete(row.dataset.id);
+            });
+            render();
+          });
+
+          /* Row updates ============================================================ */
+          const formatDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+          const nowIso = () => {
+            const now = new Date();
+            const pad = (value) => String(value).padStart(2, '0');
+            return `now.getFullYear()-{pad(now.getMonth() + 1)}-pad(now.getDate())T{pad(now.getHours())}:${pad(now.getMinutes())}`;
+          };
+
+          const stamp = (row) => {
+            row.dataset.updated = nowIso();
+            const time = $('.col-updated time', row);
+            time.dateTime = row.dataset.updated;
+            time.textContent = formatDate(row.dataset.updated);
+            $('.col-updated span', row).textContent = currentEditor;
+          };
+
+          const setStatus = (row, active) => {
+            row.dataset.status = active ? 'active' : 'inactive';
+            const badge = $('.status', row);
+            badge.className = `status status--${row.dataset.status}`;
+            badge.textContent = active ? 'Active' : 'Inactive';
+            const toggleItem = $('[data-action="toggle"]', row);
+            $('span', toggleItem).textContent = active ? 'Deactivate' : 'Activate';
+            $('.bi', toggleItem).className = `bi ${active ? 'bi-pause-circle' : 'bi-play-circle'}`;
+          };
+
+          const setNameAndIcon = (row, name, icon) => {
+            row.dataset.name = name;
+            row.dataset.icon = icon;
+            $('.category__name', row).textContent = name;
+            $('.category__slug', row).textContent = `/genre/${slugify(name)}`;
+            $('.category__icon .bi', row).className = `bi ${icon}`;
+            $('[name="SelectedIds"]', row).setAttribute('aria-label', `Select ${name}`);
+            $('[data-bs-toggle="dropdown"]', row).setAttribute('aria-label', `Actions for ${name}`);
+          };
+
+          const highlight = (row) => {
+            row.classList.remove('is-highlighted');
+            void row.offsetWidth; // restart the animation
+            row.classList.add('is-highlighted');
+          };
+
+          /** Moves to the page that holds the row, so a changed row is never out of sight. */
+          const showRow = (row) => {
+            let matching = visibleRows();
+            if (!matching.includes(row)) {
+              searchField.value = '';
+              statusFilter.value = 'all';
+              matching = visibleRows();
+            }
+            state.page = Math.floor(matching.indexOf(row) / Number(pageSizeSelect.value)) + 1;
+            render();
+            highlight(row);
+          };
+
+          tbody.addEventListener('click', (event) => {
+            const item = event.target.closest('[data-action]');
+            if (!item) return;
+            const row = item.closest('tr');
+            const menuButton = $('[data-bs-toggle="dropdown"]', row);
+            if (item.dataset.action === 'edit') {
+              openDrawer(row, menuButton);
+            } else if (item.dataset.action === 'toggle') {
+              const active = row.dataset.status !== 'active';
+              setStatus(row, active);
+              stamp(row);
+              render();
+              if (!row.hidden) {
+                highlight(row);
+                menuButton.focus();
+              } else {
+                $('#categorySearch').focus();
+              }
+              notify(`${row.dataset.name} ${active ? 'activated' : 'deactivated'}`);
+            } else if (item.dataset.action === 'delete') {
+              askDelete([row], menuButton);
+            }
+          });
+
+          $('.table-toolbar').addEventListener('click', (event) => {
+            const item = event.target.closest('[data-bulk]');
+            if (!item) return;
+            // Close the menu first: Bootstrap skips disabled toggles when closing menus
+            bootstrap.Dropdown.getOrCreateInstance($('#bulkButton')).hide();
+            const chosen = [...state.selected].map(rowById).filter(Boolean);
+            if (item.dataset.bulk === 'delete') {
+              askDelete(chosen, $('#bulkButton'));
+              return;
+            }
+            const active = item.dataset.bulk === 'activate';
+            chosen.forEach((row) => {
+              if ((row.dataset.status === 'active') !== active) stamp(row);
+              setStatus(row, active);
+            });
+            state.selected.clear();
+            render();
+            $('#categorySearch').focus();
+            notify(`${categoryWord(chosen.length)} ${active ? 'activated' : 'deactivated'}`);
+          });
+
+          /* Export ================================================================= */
+          $('#exportButton').addEventListener('click', () => {
+            const matching = visibleRows().map(data);
+            const quote = (value) => `"${String(value).replace(/"/g, '""')}"`;
+            const lines = [
+              ['Category', 'Movies', 'TV Shows', 'Status', 'Last Updated'],
+              ...matching.map((item) => [item.name, item.movies, item.shows, item.active ? 'Active' : 'Inactive', item.updated.replace('T', ' ')])
+            ].map((line) => line.map(quote).join(','));
+            const blob = new Blob([`\ufeff${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'cinenova-categories.csv';
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            notify(`Exported ${categoryWord(matching.length)} to CSV`);
+          });
+
+          /* Create and update drawer =============================================== */
+          const drawer = $('#categoryDrawer');
+          const form = $('#categoryForm');
+          const nameField = form.elements.Name;
+          let editing = null;
+          let returnFocus = null;
+          let focusAfterSave = null;
+
+          const setNameError = (message) => {
+            const error = $('#categoryNameError');
+            error.textContent = message;
+            error.hidden = !message;
+            if (message) nameField.setAttribute('aria-invalid', 'true');
+            else nameField.removeAttribute('aria-invalid');
+          };
+
+          const renderPreview = () => {
+            const name = nameField.value.trim();
+            const active = form.elements.Status.value === 'active';
+            $('#previewIcon .bi').className = `bi ${form.elements.Icon.value}`;
+            $('#previewName').textContent = name || 'Category name';
+            $('#previewName').classList.toggle('is-empty', !name);
+            ('#previewMeta').textContent=`/genre/{slugify(name)}`;
+            ('#previewStatus').className=`statusstatus--{active ? 'active' : 'inactive'}`;
+            $('#previewStatus').textContent = active ? 'Active' : 'Inactive';
+          };
+
+          const openDrawer = (row, opener) => {
+            editing = row;
+            returnFocus = opener;
+            bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
+          };
+
+          $('#newCategory').addEventListener('click', (event) => openDrawer(null, event.currentTarget));
+
+          drawer.addEventListener('show.bs.offcanvas', () => {
+            form.reset();
+            setNameError('');
+            focusAfterSave = null;
+            if (editing) {
+              form.elements.Id.value = editing.dataset.id;
+              nameField.value = editing.dataset.name;
+              const icon = (`[name="Icon"][value="{editing.dataset.icon}"]`, form);
+              if (icon) icon.checked = true;
+              form.elements.Status.value = editing.dataset.status;
+            } else {
+              form.elements.Id.value = '';
+            }
+            $('#drawerTitle').textContent = editing ? 'Edit Category' : 'New Category';
+            $('#saveCategory').textContent = editing ? 'Save Changes' : 'Create Category';
+            renderPreview();
+          });
+
+          drawer.addEventListener('shown.bs.offcanvas', () => nameField.focus());
+          drawer.addEventListener('hidden.bs.offcanvas', () => afterFocusReturn(() => {
+            const target = focusAfterSave ?? returnFocus;
+            if (target?.isConnected && !target.closest('[hidden]')) target.focus();
+          }));
+
+          form.addEventListener('input', (event) => {
+            if (event.target === nameField) setNameError('');
+            renderPreview();
+          });
+          form.addEventListener('change', renderPreview);
+
+          const validate = () => {
+            const name = nameField.value.trim().replace(/\s+/g, ' ');
+            let message = '';
+            if (!name) message = 'Enter a category name.';
+            else if (name.length < 2) message = 'Use at least 2 characters.';
+            else if (!/^[\p{L}\p{N}][\p{L}\p{N} &'\-]*$/u.test(name)) message = 'Use letters, numbers, spaces, hyphens, apostrophes or &.';
+            else if (rows().some((row) => row !== editing && row.dataset.name.toLowerCase() === name.toLowerCase())) message = `A category called ${name} already exists.`;
+            setNameError(message);
+            if (message) nameField.focus();
+            return message ? null : name;
+          };
+
+          let nextId = Math.max(0, ...rows().map((row) => Number(row.dataset.id))) + 1;
+
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = validate();
+            if (!name) return;
+            const icon = form.elements.Icon.value;
+            const active = form.elements.Status.value === 'active';
+            const isNew = !editing;
+            let row = editing;
+            if (isNew) {
+              row = $('#rowTemplate').content.firstElementChild.cloneNode(true);
+              row.dataset.id = String(nextId);
+              $('[name="SelectedIds"]', row).value = String(nextId);
+              nextId += 1;
+              tbody.append(row);
+            }
+            setNameAndIcon(row, name, icon);
+            setStatus(row, active);
+            stamp(row);
+            showRow(row);
+            focusAfterSave = $('[data-bs-toggle="dropdown"]', row);
+            bootstrap.Offcanvas.getInstance(drawer).hide();
+            notify(isNew ? `${name} was created` : `Changes to ${name} were saved`);
+          });
+
+          /* Delete ================================================================= */
+          const deleteModal = $('#deleteModal');
+          let pending = [];
+          let deleteOpener = null;
+          let deleted = false;
+
+          const askDelete = (targets, opener) => {
+            if (!targets.length) return;
+            pending = targets;
+            deleteOpener = opener;
+            deleted = false;
+            const titles = targets.reduce((sum, row) => sum + Number(row.dataset.movies) + Number(row.dataset.shows), 0);
+            $('#deleteTitle').textContent = targets.length === 1 ? `Delete ${targets[0].dataset.name}?` : `Delete ${categoryWord(targets.length)}?`;
+            ('#deleteText').textContent=`{titles ? `${plural(titles, 'title')} will lose this genre. The titles stay in the catalogue.` : 'No titles use this genre.'} This cannot be undone.`;
+            bootstrap.Modal.getOrCreateInstance(deleteModal).show();
+          };
+
+          $('#confirmDelete').addEventListener('click', () => {
+            const names = pending.map((row) => row.dataset.name);
+            pending.forEach((row) => {
+              state.selected.delete(row.dataset.id);
+              row.remove();
+            });
+            deleted = true;
+            render();
+            bootstrap.Modal.getInstance(deleteModal).hide();
+            notify(names.length === 1 ? `names[0]wasdeleted`:`{categoryWord(names.length)} were deleted`);
+          });
+
+          deleteModal.addEventListener('hidden.bs.modal', () => afterFocusReturn(() => {
+            if (!deleted && deleteOpener?.isConnected && !deleteOpener.disabled) deleteOpener.focus();
+            else searchField.focus();
+          }));
+
+          render();
+        })();
+
+    </script>
+</body>
+</html>
+
+
