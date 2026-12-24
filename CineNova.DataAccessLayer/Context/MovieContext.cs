@@ -12,7 +12,7 @@ namespace CineNova.DataAccessLayer.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=; initial catalog=CinaNovaDb; integrated security = true; trust server certificate=true");
+            optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS; initial catalog=CinaNovaDb; integrated security = true; trust server certificate=true");
         }
 
       
